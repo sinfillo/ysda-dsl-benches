@@ -3,3 +3,6 @@ __pycache__
 !.env.example
 !.gitmodules
 *.cubin
+
+04-softmax/sinfillo/profiles/
+04-softmax/sinfillo/results.h100.json
