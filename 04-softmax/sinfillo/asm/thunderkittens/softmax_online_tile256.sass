@@ -1,0 +1,1102 @@
+	.headerflags	@"EF_CUDA_TEXMODE_UNIFIED EF_CUDA_64BIT_ADDRESS EF_CUDA_ACCELERATORS EF_CUDA_SM90 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM90)"
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text._Z21softmax_online_kernelN7kittens2glIfLi1ELi1ELin1ELin1EJEEES1_ --------------------------
+	.section	.text._Z21softmax_online_kernelN7kittens2glIfLi1ELi1ELin1ELin1EJEEES1_,"ax",@progbits
+	.align	128
+        .global         _Z21softmax_online_kernelN7kittens2glIfLi1ELi1ELin1ELin1EJEEES1_
+        .type           _Z21softmax_online_kernelN7kittens2glIfLi1ELi1ELin1ELin1EJEEES1_,@function
+        .size           _Z21softmax_online_kernelN7kittens2glIfLi1ELi1ELin1ELin1EJEEES1_,(.L_x_429 - _Z21softmax_online_kernelN7kittens2glIfLi1ELi1ELin1ELin1EJEEES1_)
+        .other          _Z21softmax_online_kernelN7kittens2glIfLi1ELi1ELin1ELin1EJEEES1_,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z21softmax_online_kernelN7kittens2glIfLi1ELi1ELin1ELin1EJEEES1_:
+.text._Z21softmax_online_kernelN7kittens2glIfLi1ELi1ELin1ELin1EJEEES1_:
+	// thunderkittens_softmax.cu:65  __global__ void softmax_online_kernel(GlobalMatrix x, GlobalMatrix out) {
+        /*0000*/                   LDC R1, c[0x0][0x28] ;
+	// util.cuh:56  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }  (inlined at thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();)
+	// thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();
+        /*0010*/                   S2R R2, SR_TID.X ;
+	// thunderkittens_softmax.cu:67  if (row >= x.rows()) return;
+        /*0020*/                   ULDC UR4, c[0x0][0x220] ;
+	// thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();
+        /*0030*/                   S2R R5, SR_CTAID.X ;
+	// util.cuh:56  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }  (inlined at thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();)
+	// thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();
+        /*0040*/                   SHF.R.U32.HI R0, RZ, 0x5, R2 ;
+	// thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();
+        /*0050*/                   LEA R5, R5, R0, 0x2 ;
+	// thunderkittens_softmax.cu:67  if (row >= x.rows()) return;
+        /*0060*/                   ISETP.GE.AND P0, PT, R5, UR4, PT ;
+        /*0070*/               @P0 EXIT ;
+	// thunderkittens_softmax.cu:70  const int tiles = (x.cols() + 255) / 256;
+        /*0080*/                   LDC R4, c[0x0][0x228] ;
+        /*0090*/                   ULDC.64 UR6, c[0x0][0x208] ;
+	// thunderkittens_softmax.cu:71  for (int tile = 0; tile < tiles; ++tile) {
+        /*00a0*/                   HFMA2.MMA R21, -RZ, RZ, 0, 0 ;
+        /*00b0*/                   IMAD.MOV.U32 R20, RZ, RZ, -0x800000 ;
+        /*00c0*/                   ISETP.GE.AND P0, PT, R4.reuse, 0x1, PT ;
+	// thunderkittens_softmax.cu:70  const int tiles = (x.cols() + 255) / 256;
+        /*00d0*/                   VIADD R0, R4, 0xff ;
+        /*00e0*/                   SHF.R.S32.HI R3, RZ, 0x1f, R0 ;
+        /*00f0*/                   LEA.HI R3, R3, R0, RZ, 0x8 ;
+        /*0100*/                   SHF.R.S32.HI R19, RZ, 0x8, R3 ;
+	// thunderkittens_softmax.cu:71  for (int tile = 0; tile < tiles; ++tile) {
+        /*0110*/              @!P0 BRA `(.L_x_384) ;
+        /*0120*/                   LOP3.LUT R0, R2, 0x1f, RZ, 0xc0, !PT ;
+	// thunderkittens_softmax.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);
+        /*0130*/                   ULDC.64 UR4, c[0x0][0x210] ;
+        /*0140*/                   MOV R3, RZ ;
+        /*0150*/                   IMAD.MOV.U32 R20, RZ, RZ, -0x800000 ;
+        /*0160*/                   LOP3.LUT R2, R0.reuse, 0xe0, RZ, 0xfc, !PT ;
+        /*0170*/                   MOV R21, RZ ;
+        /*0180*/                   LOP3.LUT R15, R0, 0x20, RZ, 0xfc, !PT ;
+        /*0190*/                   IMAD.WIDE R2, R5, R4, R2 ;
+        /*01a0*/                   LEA R4, P0, R2, UR4, 0x2 ;
+        /*01b0*/                   ULDC UR4, c[0x0][0x228] ;
+        /*01c0*/                   IMAD.U32 R16, RZ, RZ, UR4 ;
+        /*01d0*/                   IADD3 R4, P1, R4, -0x180, RZ ;
+        /*01e0*/                   UMOV UR4, URZ ;
+        /*01f0*/                   LEA.HI.X R3, R2, UR5, R3, 0x2, P0 ;
+	// thunderkittens_softmax.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : -CUDART_INF_F;  (inlined at thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);
+        /*0200*/                   ULDC UR5, c[0x0][0x228] ;
+	// thunderkittens_softmax.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);
+        /*0210*/                   IADD3.X R3, R3, -0x1, RZ, P1, !PT ;
+.L_x_390:
+        /*0220*/                   ISETP.GT.AND P1, PT, R16, 0xff, PT ;
+	// thunderkittens_softmax.cu:71  for (int tile = 0; tile < tiles; ++tile) {
+        /*0230*/                   UIADD3 UR4, UR4, 0x1, URZ ;
+        /*0240*/                   BSSY B0, `(.L_x_385) ;
+        /*0250*/                   MOV R2, R4 ;
+        /*0260*/                   ISETP.LE.AND P0, PT, R19, UR4, PT ;
+	// thunderkittens_softmax.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);
+        /*0270*/               @P1 BRA `(.L_x_386) ;
+	// thunderkittens_softmax.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : -CUDART_INF_F;  (inlined at thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);
+        /*0280*/                   ISETP.GE.AND P6, PT, R0.reuse, UR5, PT ;
+        /*0290*/                   VIADD R4, R15.reuse, 0x20 ;
+        /*02a0*/                   IADD3 R5, R15.reuse, 0x40, RZ ;
+        /*02b0*/                   IMAD.MOV.U32 R7, RZ, RZ, -0x800000 ;
+        /*02c0*/                   IADD3 R6, R0, 0xc0, RZ ;
+        /*02d0*/                   ISETP.GE.AND P4, PT, R4, UR5, PT ;
+        /*02e0*/                   IADD3 R4, R15, 0x60, RZ ;
+        /*02f0*/                   ISETP.GE.AND P3, PT, R5, UR5, PT ;
+        /*0300*/                   ISETP.GE.AND P5, PT, R15, UR5, PT ;
+        /*0310*/              @!P6 LDG.E R7, desc[UR6][R2.64+-0x200] ;
+        /*0320*/                   ISETP.GE.AND P2, PT, R4, UR5, PT ;
+        /*0330*/                   IMAD.MOV.U32 R8, RZ, RZ, -0x800000 ;
+        /*0340*/                   ISETP.GE.AND P6, PT, R6, UR5, PT ;
+        /*0350*/                   IMAD.MOV.U32 R10, RZ, RZ, -0x800000 ;
+        /*0360*/                   MOV R9, 0xff800000 ;
+        /*0370*/                   VIADD R5, R0, 0xa0 ;
+        /*0380*/                   MOV R4, 0xff800000 ;
+        /*0390*/                   MOV R6, 0xff800000 ;
+        /*03a0*/              @!P3 LDG.E R10, desc[UR6][R2.64+-0x80] ;
+        /*03b0*/                   ISETP.GE.AND P1, PT, R5, UR5, PT ;
+        /*03c0*/              @!P5 LDG.E R8, desc[UR6][R2.64+-0x180] ;
+        /*03d0*/              @!P4 LDG.E R9, desc[UR6][R2.64+-0x100] ;
+        /*03e0*/              @!P2 LDG.E R4, desc[UR6][R2.64] ;
+        /*03f0*/              @!P6 LDG.E R6, desc[UR6][R2.64+0x100] ;
+        /*0400*/                   IMAD.MOV.U32 R5, RZ, RZ, -0x800000 ;
+        /*0410*/                   VIADD R11, R0, 0xe0 ;
+        /*0420*/              @!P1 LDG.E R5, desc[UR6][R2.64+0x80] ;
+        /*0430*/                   ISETP.GE.AND P1, PT, R11, UR5, PT ;
+        /*0440*/                   MOV R11, 0xff800000 ;
+        /*0450*/               @P1 BRA `(.L_x_387) ;
+        /*0460*/                   LDG.E R11, desc[UR6][R2.64+0x180] ;
+        /*0470*/                   BRA `(.L_x_387) ;
+.L_x_386:
+	// base_types.cuh:553  return (T)u;  (inlined at global_to_register.cuh:69  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);)
+	// global_to_register.cuh:69  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);  (inlined at thunderkittens_softmax.cu:17  warp::load(values, input, {row, tile});)
+	// thunderkittens_softmax.cu:17  warp::load(values, input, {row, tile});  (inlined at thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);
+        /*0480*/                   LDG.E R7, desc[UR6][R2.64+-0x200] ;
+        /*0490*/                   LDG.E R8, desc[UR6][R2.64+-0x180] ;
+        /*04a0*/                   LDG.E R9, desc[UR6][R2.64+-0x100] ;
+        /*04b0*/                   LDG.E R10, desc[UR6][R2.64+-0x80] ;
+        /*04c0*/                   LDG.E R4, desc[UR6][R2.64] ;
+        /*04d0*/                   LDG.E R5, desc[UR6][R2.64+0x80] ;
+        /*04e0*/                   LDG.E R6, desc[UR6][R2.64+0x100] ;
+        /*04f0*/                   LDG.E R11, desc[UR6][R2.64+0x180] ;
+.L_x_387:
+	// thunderkittens_softmax.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : -CUDART_INF_F;  (inlined at thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:72  load_vector<256>(values, x, row, tile);
+        /*0500*/                   BSYNC B0 ;
+.L_x_385:
+	// math_functions.hpp:1107  return fmaxf(a, b);  (inlined at base_ops.cuh:363  template<typename T> static __device__ inline T op(const T &a, const T &b) { return ::max(a, b); })
+	// base_ops.cuh:363  template<typename T> static __device__ inline T op(const T &a, const T &b) { return ::max(a, b); }  (inlined at reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);)
+	// reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);  (inlined at reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);)
+	// reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);  (inlined at thunderkittens_softmax.cu:74  warp::max(chunk_max, values);)
+	// thunderkittens_softmax.cu:74  warp::max(chunk_max, values);
+        /*0510*/                   FMNMX R12, R8, R7, !PT ;
+        /*0520*/                   FMNMX R13, R12, R9, !PT ;
+        /*0530*/                   FMNMX R13, R13, R10, !PT ;
+        /*0540*/                   FMNMX R12, R13, R4, !PT ;
+        /*0550*/                   FMNMX R13, R12, R5, !PT ;
+        /*0560*/                   FMNMX R12, R13, R6, !PT ;
+        /*0570*/                   FMNMX R12, R12, R11, !PT ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));)
+	// reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));  (inlined at reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);)
+	// reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);  (inlined at thunderkittens_softmax.cu:74  warp::max(chunk_max, values);)
+	// thunderkittens_softmax.cu:74  warp::max(chunk_max, values);
+        /*0580*/                   SHFL.DOWN PT, R13, R12, 0x10, 0x1f ;
+	// math_functions.hpp:1107  return fmaxf(a, b);  (inlined at base_ops.cuh:363  template<typename T> static __device__ inline T op(const T &a, const T &b) { return ::max(a, b); })
+	// base_ops.cuh:363  template<typename T> static __device__ inline T op(const T &a, const T &b) { return ::max(a, b); }  (inlined at reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));)
+	// reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));  (inlined at reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);)
+	// reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);  (inlined at thunderkittens_softmax.cu:74  warp::max(chunk_max, values);)
+	// thunderkittens_softmax.cu:74  warp::max(chunk_max, values);
+        /*0590*/                   FMNMX R14, R12, R13, !PT ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));)
+	// reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));  (inlined at reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);)
+	// reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);  (inlined at thunderkittens_softmax.cu:74  warp::max(chunk_max, values);)
+	// thunderkittens_softmax.cu:74  warp::max(chunk_max, values);
+        /*05a0*/                   SHFL.DOWN PT, R13, R14, 0x8, 0x1f ;
+	// math_functions.hpp:1107  return fmaxf(a, b);  (inlined at base_ops.cuh:363  template<typename T> static __device__ inline T op(const T &a, const T &b) { return ::max(a, b); })
+	// base_ops.cuh:363  template<typename T> static __device__ inline T op(const T &a, const T &b) { return ::max(a, b); }  (inlined at reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));)
+	// reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));  (inlined at reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);)
+	// reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);  (inlined at thunderkittens_softmax.cu:74  warp::max(chunk_max, values);)
+	// thunderkittens_softmax.cu:74  warp::max(chunk_max, values);
+        /*05b0*/                   FMNMX R17, R14, R13, !PT ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));)
+	// reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));  (inlined at reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);)
+	// reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);  (inlined at thunderkittens_softmax.cu:74  warp::max(chunk_max, values);)
+	// thunderkittens_softmax.cu:74  warp::max(chunk_max, values);
+        /*05c0*/                   SHFL.DOWN PT, R18, R17, 0x4, 0x1f ;
+	// math_functions.hpp:1107  return fmaxf(a, b);  (inlined at base_ops.cuh:363  template<typename T> static __device__ inline T op(const T &a, const T &b) { return ::max(a, b); })
+	// base_ops.cuh:363  template<typename T> static __device__ inline T op(const T &a, const T &b) { return ::max(a, b); }  (inlined at reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));)
+	// reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));  (inlined at reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);)
+	// reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);  (inlined at thunderkittens_softmax.cu:74  warp::max(chunk_max, values);)
+	// thunderkittens_softmax.cu:74  warp::max(chunk_max, values);
+        /*05d0*/                   FMNMX R18, R17, R18, !PT ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));)
+	// reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));  (inlined at reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);)
+	// reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);  (inlined at thunderkittens_softmax.cu:74  warp::max(chunk_max, values);)
+	// thunderkittens_softmax.cu:74  warp::max(chunk_max, values);
+        /*05e0*/                   SHFL.DOWN PT, R13, R18, 0x2, 0x1f ;
+	// math_functions.hpp:1107  return fmaxf(a, b);  (inlined at base_ops.cuh:363  template<typename T> static __device__ inline T op(const T &a, const T &b) { return ::max(a, b); })
+	// base_ops.cuh:363  template<typename T> static __device__ inline T op(const T &a, const T &b) { return ::max(a, b); }  (inlined at reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));)
+	// reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));  (inlined at reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);)
+	// reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);  (inlined at thunderkittens_softmax.cu:74  warp::max(chunk_max, values);)
+	// thunderkittens_softmax.cu:74  warp::max(chunk_max, values);
+        /*05f0*/                   FMNMX R22, R18, R13, !PT ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));)
+	// reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));  (inlined at reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);)
+	// reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);  (inlined at thunderkittens_softmax.cu:74  warp::max(chunk_max, values);)
+	// thunderkittens_softmax.cu:74  warp::max(chunk_max, values);
+        /*0600*/                   SHFL.DOWN PT, R13, R22, 0x1, 0x1f ;
+	// math_functions.hpp:1107  return fmaxf(a, b);  (inlined at base_ops.cuh:363  template<typename T> static __device__ inline T op(const T &a, const T &b) { return ::max(a, b); })
+	// base_ops.cuh:363  template<typename T> static __device__ inline T op(const T &a, const T &b) { return ::max(a, b); }  (inlined at reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));)
+	// reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));  (inlined at reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);)
+	// reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);  (inlined at thunderkittens_softmax.cu:74  warp::max(chunk_max, values);)
+	// thunderkittens_softmax.cu:74  warp::max(chunk_max, values);
+        /*0610*/                   FMNMX R23, R22, R13, !PT ;
+	// sm_30_intrinsics.hpp:422  ret = __nvvm_shfl_idx_sync(mask, __float_as_int(var), srcLane, c);  (inlined at util.cuh:186  return __shfl_sync(mask, f, src);)
+	// util.cuh:186  return __shfl_sync(mask, f, src);  (inlined at reductions.cuh:80  dst_accum = packed_shfl_sync(kittens::MASK_ALL, accum, 0);)
+	// reductions.cuh:80  dst_accum = packed_shfl_sync(kittens::MASK_ALL, accum, 0);  (inlined at reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);)
+	// reductions.cuh:94  reduce<base_ops::max, RV, true>(max_val, src, max_val);  (inlined at thunderkittens_softmax.cu:74  warp::max(chunk_max, values);)
+	// thunderkittens_softmax.cu:74  warp::max(chunk_max, values);
+        /*0620*/                   SHFL.IDX PT, R13, R23, RZ, 0x1f ;
+	// thunderkittens_softmax.cu:75  float next_max = fmaxf(maximum, chunk_max);
+        /*0630*/                   FMNMX R13, R20, R13, !PT ;
+	// thunderkittens_softmax.cu:77  if (next_max == -CUDART_INF_F) {
+        /*0640*/                   FSETP.NEU.AND P1, PT, R13, -INF , PT ;
+        /*0650*/              @!P1 BRA `(.L_x_388) ;
+	// base_ops.cuh:293  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a-b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);)
+	// maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:83  warp::sub(values, values, next_max);)
+	// thunderkittens_softmax.cu:83  warp::sub(values, values, next_max);
+        /*0660*/                   FADD R8, -R13.reuse, R8 ;
+        /*0670*/                   FADD R7, -R13.reuse, R7 ;
+        /*0680*/                   FADD R9, -R13.reuse, R9 ;
+        /*0690*/                   FADD R10, -R13, R10 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:84  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:84  warp::exp(values, values);
+        /*06a0*/                   FMUL R12, R8, 1.4426950216293334961 ;
+        /*06b0*/                   FMUL R8, R7, 1.4426950216293334961 ;
+        /*06c0*/                   FMUL R9, R9, 1.4426950216293334961 ;
+        /*06d0*/                   FMUL R10, R10, 1.4426950216293334961 ;
+	// base_ops.cuh:293  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a-b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);)
+	// maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:83  warp::sub(values, values, next_max);)
+	// thunderkittens_softmax.cu:83  warp::sub(values, values, next_max);
+        /*06e0*/                   FADD R4, -R13.reuse, R4 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:84  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:84  warp::exp(values, values);
+        /*06f0*/                   FSETP.GEU.AND P6, PT, R12, -126, PT ;
+	// base_ops.cuh:293  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a-b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);)
+	// maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:83  warp::sub(values, values, next_max);)
+	// thunderkittens_softmax.cu:83  warp::sub(values, values, next_max);
+        /*0700*/                   FADD R5, -R13, R5 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:84  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:84  warp::exp(values, values);
+        /*0710*/                   FSETP.GEU.AND P1, PT, R8, -126, PT ;
+        /*0720*/                   FMUL R4, R4, 1.4426950216293334961 ;
+        /*0730*/                   FSETP.GEU.AND P2, PT, R9, -126, PT ;
+	// base_ops.cuh:293  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a-b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);)
+	// maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:83  warp::sub(values, values, next_max);)
+	// thunderkittens_softmax.cu:83  warp::sub(values, values, next_max);
+        /*0740*/                   FADD R6, -R13, R6 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:84  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:84  warp::exp(values, values);
+        /*0750*/                   FSETP.GEU.AND P3, PT, R10, -126, PT ;
+        /*0760*/                   FMUL R5, R5, 1.4426950216293334961 ;
+        /*0770*/                   FSETP.GEU.AND P4, PT, R4, -126, PT ;
+        /*0780*/                   FMUL R6, R6, 1.4426950216293334961 ;
+	// base_ops.cuh:293  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a-b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);)
+	// maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:83  warp::sub(values, values, next_max);)
+	// thunderkittens_softmax.cu:83  warp::sub(values, values, next_max);
+        /*0790*/                   FADD R11, -R13, R11 ;
+	// thunderkittens_softmax.cu:86  total = total * expf(maximum - next_max) + chunk_sum;
+        /*07a0*/                   HFMA2.MMA R17, -RZ, RZ, 3.7421875, 0 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:84  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:84  warp::exp(values, values);
+        /*07b0*/                   FSETP.GEU.AND P5, PT, R5, -126, PT ;
+        /*07c0*/              @!P6 FMUL R12, R12, 0.5 ;
+        /*07d0*/                   FMUL R11, R11, 1.4426950216293334961 ;
+        /*07e0*/              @!P1 FMUL R8, R8, 0.5 ;
+        /*07f0*/                   MUFU.EX2 R7, R12 ;
+        /*0800*/              @!P2 FMUL R9, R9, 0.5 ;
+        /*0810*/              @!P3 FMUL R10, R10, 0.5 ;
+        /*0820*/              @!P4 FMUL R4, R4, 0.5 ;
+        /*0830*/                   MUFU.EX2 R8, R8 ;
+        /*0840*/              @!P5 FMUL R5, R5, 0.5 ;
+        /*0850*/                   MUFU.EX2 R9, R9 ;
+        /*0860*/              @!P6 FMUL R7, R7, R7 ;
+        /*0870*/                   FSETP.GEU.AND P6, PT, R6, -126, PT ;
+        /*0880*/                   MUFU.EX2 R10, R10 ;
+        /*0890*/              @!P1 FMUL R8, R8, R8 ;
+        /*08a0*/                   FSETP.GEU.AND P1, PT, R11, -126, PT ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);)
+	// reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*08b0*/                   FADD R8, R8, R7 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:84  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:84  warp::exp(values, values);
+        /*08c0*/              @!P6 FMUL R6, R6, 0.5 ;
+        /*08d0*/                   MUFU.EX2 R4, R4 ;
+        /*08e0*/              @!P2 FMUL R9, R9, R9 ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);)
+	// reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*08f0*/                   FADD R9, R9, R8 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:84  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:84  warp::exp(values, values);
+        /*0900*/              @!P1 FMUL R11, R11, 0.5 ;
+        /*0910*/                   MUFU.EX2 R5, R5 ;
+        /*0920*/              @!P3 FMUL R10, R10, R10 ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);)
+	// reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0930*/                   FADD R9, R10, R9 ;
+	// thunderkittens_softmax.cu:86  total = total * expf(maximum - next_max) + chunk_sum;
+        /*0940*/                   FADD R10, R20, -R13 ;
+	// thunderkittens_softmax.cu:87  maximum = next_max;
+        /*0950*/                   MOV R20, R13 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:84  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:84  warp::exp(values, values);
+        /*0960*/                   MUFU.EX2 R6, R6 ;
+        /*0970*/              @!P4 FMUL R4, R4, R4 ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);)
+	// reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0980*/                   FADD R4, R4, R9 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:84  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:84  warp::exp(values, values);
+        /*0990*/                   MUFU.EX2 R7, R11 ;
+        /*09a0*/              @!P5 FMUL R5, R5, R5 ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);)
+	// reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*09b0*/                   FADD R5, R5, R4 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:84  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:84  warp::exp(values, values);
+        /*09c0*/              @!P6 FMUL R6, R6, R6 ;
+	// thunderkittens_softmax.cu:86  total = total * expf(maximum - next_max) + chunk_sum;
+        /*09d0*/                   IMAD.MOV.U32 R11, RZ, RZ, 0x3bbb989d ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);)
+	// reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*09e0*/                   FADD R6, R6, R5 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:84  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:84  warp::exp(values, values);
+        /*09f0*/              @!P1 FMUL R7, R7, R7 ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);)
+	// reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0a00*/                   FADD R6, R7, R6 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));)
+	// reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0a10*/                   SHFL.DOWN PT, R5, R6, 0x10, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));)
+	// reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0a20*/                   FADD R5, R6, R5 ;
+	// thunderkittens_softmax.cu:86  total = total * expf(maximum - next_max) + chunk_sum;
+        /*0a30*/                   FFMA.SAT R6, R10, R11, 0.5 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));)
+	// reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0a40*/                   SHFL.DOWN PT, R4, R5, 0x8, 0x1f ;
+	// thunderkittens_softmax.cu:86  total = total * expf(maximum - next_max) + chunk_sum;
+        /*0a50*/                   FFMA.RM R6, R6, R17, 12582913 ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));)
+	// reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0a60*/                   FADD R4, R5, R4 ;
+	// thunderkittens_softmax.cu:86  total = total * expf(maximum - next_max) + chunk_sum;
+        /*0a70*/                   FADD R5, R6.reuse, -12583039 ;
+        /*0a80*/                   IMAD.SHL.U32 R6, R6, 0x800000, RZ ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));)
+	// reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0a90*/                   SHFL.DOWN PT, R7, R4, 0x4, 0x1f ;
+	// thunderkittens_softmax.cu:86  total = total * expf(maximum - next_max) + chunk_sum;
+        /*0aa0*/                   FFMA R5, R10, 1.4426950216293334961, -R5 ;
+        /*0ab0*/                   FFMA R5, R10, 1.925963033500011079e-08, R5 ;
+        /*0ac0*/                   MUFU.EX2 R5, R5 ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));)
+	// reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0ad0*/                   FADD R7, R4, R7 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));)
+	// reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0ae0*/                   SHFL.DOWN PT, R8, R7, 0x2, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));)
+	// reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0af0*/                   FADD R8, R7, R8 ;
+	// thunderkittens_softmax.cu:86  total = total * expf(maximum - next_max) + chunk_sum;
+        /*0b00*/                   FMUL R7, R6, R5 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));)
+	// reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0b10*/                   SHFL.DOWN PT, R9, R8, 0x1, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));)
+	// reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0b20*/                   FADD R9, R8, R9 ;
+	// sm_30_intrinsics.hpp:422  ret = __nvvm_shfl_idx_sync(mask, __float_as_int(var), srcLane, c);  (inlined at util.cuh:186  return __shfl_sync(mask, f, src);)
+	// util.cuh:186  return __shfl_sync(mask, f, src);  (inlined at reductions.cuh:80  dst_accum = packed_shfl_sync(kittens::MASK_ALL, accum, 0);)
+	// reductions.cuh:80  dst_accum = packed_shfl_sync(kittens::MASK_ALL, accum, 0);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:85  warp::sum(chunk_sum, values);
+        /*0b30*/                   SHFL.IDX PT, R4, R9, RZ, 0x1f ;
+	// thunderkittens_softmax.cu:86  total = total * expf(maximum - next_max) + chunk_sum;
+        /*0b40*/                   FFMA R21, R7, R21, R4 ;
+        /*0b50*/                   BRA `(.L_x_389) ;
+.L_x_388:
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);)
+	// reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);
+        /*0b60*/                   FADD R8, R8, R7 ;
+        /*0b70*/                   FADD R9, R8, R9 ;
+        /*0b80*/                   FADD R9, R9, R10 ;
+        /*0b90*/                   FADD R4, R9, R4 ;
+        /*0ba0*/                   FADD R5, R4, R5 ;
+        /*0bb0*/                   FADD R6, R5, R6 ;
+        /*0bc0*/                   FADD R6, R6, R11 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));)
+	// reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);
+        /*0bd0*/                   SHFL.DOWN PT, R5, R6, 0x10, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));)
+	// reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);
+        /*0be0*/                   FADD R5, R6, R5 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));)
+	// reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);
+        /*0bf0*/                   SHFL.DOWN PT, R4, R5, 0x8, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));)
+	// reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);
+        /*0c00*/                   FADD R4, R5, R4 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));)
+	// reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);
+        /*0c10*/                   SHFL.DOWN PT, R7, R4, 0x4, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));)
+	// reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);
+        /*0c20*/                   FADD R7, R4, R7 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));)
+	// reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);
+        /*0c30*/                   SHFL.DOWN PT, R8, R7, 0x2, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));)
+	// reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);
+        /*0c40*/                   FADD R8, R7, R8 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));)
+	// reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);
+        /*0c50*/                   SHFL.DOWN PT, R9, R8, 0x1, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));)
+	// reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);
+        /*0c60*/                   FADD R9, R8, R9 ;
+	// sm_30_intrinsics.hpp:422  ret = __nvvm_shfl_idx_sync(mask, __float_as_int(var), srcLane, c);  (inlined at util.cuh:186  return __shfl_sync(mask, f, src);)
+	// util.cuh:186  return __shfl_sync(mask, f, src);  (inlined at reductions.cuh:80  dst_accum = packed_shfl_sync(kittens::MASK_ALL, accum, 0);)
+	// reductions.cuh:80  dst_accum = packed_shfl_sync(kittens::MASK_ALL, accum, 0);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);)
+	// thunderkittens_softmax.cu:79  warp::sum(chunk_sum, values);
+        /*0c70*/                   SHFL.IDX PT, R10, R9, RZ, 0x1f ;
+	// cmath:612  { return __builtin_isnan(__x); }  (inlined at thunderkittens_softmax.cu:80  if (isnan(chunk_sum)) total = chunk_sum;)
+	// thunderkittens_softmax.cu:80  if (isnan(chunk_sum)) total = chunk_sum;
+        /*0c80*/                   FSETP.GTU.AND P1, PT, |R10|, +INF , PT ;
+	// thunderkittens_softmax.cu:80  if (isnan(chunk_sum)) total = chunk_sum;
+        /*0c90*/                   FSEL R21, R21, R10, !P1 ;
+.L_x_389:
+	// thunderkittens_softmax.cu:71  for (int tile = 0; tile < tiles; ++tile) {
+        /*0ca0*/                   IADD3 R4, P1, R2, 0x400, RZ ;
+        /*0cb0*/                   VIADD R16, R16, 0xffffff00 ;
+        /*0cc0*/                   IADD3 R15, R15, 0x100, RZ ;
+        /*0cd0*/                   IADD3 R0, R0, 0x100, RZ ;
+        /*0ce0*/                   IMAD.X R3, RZ, RZ, R3, P1 ;
+        /*0cf0*/              @!P0 BRA `(.L_x_390) ;
+.L_x_384:
+        /*0d00*/                   LDC R5, c[0x0][0x228] ;
+        /*0d10*/                   ISETP.GE.AND P0, PT, R5, 0x1, PT ;
+	// thunderkittens_softmax.cu:89  for (int tile = 0; tile < tiles; ++tile) {
+        /*0d20*/              @!P0 EXIT ;
+	// util.cuh:56  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }  (inlined at thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();)
+	// thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();
+        /*0d30*/                   S2R R3, SR_TID.X ;
+	// thunderkittens_softmax.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);
+        /*0d40*/                   ULDC UR4, c[0x0][0x250] ;
+        /*0d50*/                   ULDC.64 UR8, c[0x0][0x210] ;
+	// thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();
+        /*0d60*/                   S2R R0, SR_CTAID.X ;
+	// util.cuh:56  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }  (inlined at thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();)
+	// thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();
+        /*0d70*/                   LOP3.LUT R18, R3, 0x1f, RZ, 0xc0, !PT ;
+        /*0d80*/                   SHF.R.U32.HI R7, RZ, 0x5, R3 ;
+        /*0d90*/                   LOP3.LUT R2, R18, 0xe0, RZ, 0xfc, !PT ;
+	// thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();
+        /*0da0*/                   LEA R7, R0, R7, 0x2 ;
+	// thunderkittens_softmax.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);
+        /*0db0*/                   IADD3 R2, P0, R2, -0xe0, RZ ;
+	// util.cuh:56  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }  (inlined at thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();)
+	// thunderkittens_softmax.cu:66  const int row = blockIdx.x * 4 + warpid();
+        /*0dc0*/                   LOP3.LUT R11, R18, 0x20, RZ, 0xfc, !PT ;
+	// thunderkittens_softmax.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);
+        /*0dd0*/                   IMAD.X R3, RZ, RZ, -0x1, P0 ;
+        /*0de0*/                   IMAD.WIDE R4, R7, R5, R2 ;
+        /*0df0*/                   IMAD.WIDE R2, R7, UR4, R2 ;
+        /*0e00*/                   ULDC.64 UR4, c[0x0][0x238] ;
+        /*0e10*/                   LEA R14, P0, R4, UR8, 0x2 ;
+        /*0e20*/                   ULDC UR8, c[0x0][0x228] ;
+        /*0e30*/                   LEA R16, P1, R2, UR4, 0x2 ;
+        /*0e40*/                   UMOV UR4, URZ ;
+        /*0e50*/                   LEA.HI.X R4, R4, UR9, R5, 0x2, P0 ;
+        /*0e60*/                   LEA.HI.X R2, R2, UR5, R3, 0x2, P1 ;
+        /*0e70*/                   ULDC UR5, c[0x0][0x250] ;
+        /*0e80*/                   IADD3 R14, P0, R14, 0x200, RZ ;
+        /*0e90*/                   IMAD.U32 R13, RZ, RZ, UR5 ;
+        /*0ea0*/                   IADD3 R16, P1, R16, 0x200, RZ ;
+	// thunderkittens_softmax.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : -CUDART_INF_F;  (inlined at thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);
+        /*0eb0*/                   ULDC UR5, c[0x0][0x228] ;
+	// thunderkittens_softmax.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);
+        /*0ec0*/                   MOV R12, UR8 ;
+        /*0ed0*/                   IMAD.X R15, RZ, RZ, R4, P0 ;
+        /*0ee0*/                   IADD3.X R17, RZ, R2, RZ, P1, !PT ;
+	// thunderkittens_softmax.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_softmax.cu:94  store_vector<256>(out, values, row, tile);)
+	// thunderkittens_softmax.cu:94  store_vector<256>(out, values, row, tile);
+        /*0ef0*/                   ULDC UR8, c[0x0][0x250] ;
+.L_x_413:
+	// thunderkittens_softmax.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);
+        /*0f00*/                   ISETP.GT.AND P0, PT, R12, 0xff, PT ;
+        /*0f10*/                   BSSY B0, `(.L_x_391) ;
+        /*0f20*/               @P0 BRA `(.L_x_392) ;
+	// thunderkittens_softmax.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : -CUDART_INF_F;  (inlined at thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);
+        /*0f30*/                   VIADD R0, R11.reuse, 0x20 ;
+        /*0f40*/                   IADD3 R3, R18.reuse, 0xa0, RZ ;
+        /*0f50*/                   VIADD R2, R18.reuse, 0x80 ;
+        /*0f60*/                   ISETP.GE.AND P1, PT, R11, UR5, PT ;
+        /*0f70*/                   VIADD R4, R18, 0xc0 ;
+        /*0f80*/                   ISETP.GE.AND P2, PT, R0, UR5, PT ;
+        /*0f90*/                   IMAD.MOV.U32 R25, RZ, RZ, -0x800000 ;
+        /*0fa0*/                   IADD3 R0, R18, 0x60, RZ ;
+        /*0fb0*/                   IMAD.MOV.U32 R29, RZ, RZ, -0x800000 ;
+        /*0fc0*/                   ISETP.GE.AND P4, PT, R2, UR5, PT ;
+        /*0fd0*/                   IMAD.MOV.U32 R7, RZ, RZ, -0x800000 ;
+        /*0fe0*/                   ISETP.GE.AND P3, PT, R0, UR5, PT ;
+        /*0ff0*/                   ISETP.GE.AND P5, PT, R3, UR5, PT ;
+        /*1000*/                   ISETP.GE.AND P6, PT, R4, UR5, PT ;
+        /*1010*/              @!P1 LDG.E R25, desc[UR6][R14.64+-0x180] ;
+        /*1020*/                   MOV R27, 0xff800000 ;
+        /*1030*/                   MOV R23, 0xff800000 ;
+        /*1040*/                   MOV R5, 0xff800000 ;
+        /*1050*/              @!P2 LDG.E R27, desc[UR6][R14.64+-0x100] ;
+        /*1060*/                   ISETP.GE.AND P0, PT, R18, UR5, PT ;
+        /*1070*/                   MOV R3, 0xff800000 ;
+        /*1080*/              @!P3 LDG.E R29, desc[UR6][R14.64+-0x80] ;
+        /*1090*/              @!P4 LDG.E R23, desc[UR6][R14.64] ;
+        /*10a0*/              @!P5 LDG.E R7, desc[UR6][R14.64+0x80] ;
+        /*10b0*/              @!P6 LDG.E R5, desc[UR6][R14.64+0x100] ;
+        /*10c0*/                   VIADD R0, R18, 0xe0 ;
+        /*10d0*/              @!P0 LDG.E R3, desc[UR6][R14.64+-0x200] ;
+        /*10e0*/                   ISETP.GE.AND P0, PT, R0, UR5, PT ;
+        /*10f0*/                   MOV R9, 0xff800000 ;
+        /*1100*/               @P0 BRA `(.L_x_393) ;
+        /*1110*/                   LDG.E R9, desc[UR6][R14.64+0x180] ;
+        /*1120*/                   BRA `(.L_x_393) ;
+.L_x_392:
+	// base_types.cuh:553  return (T)u;  (inlined at global_to_register.cuh:69  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);)
+	// global_to_register.cuh:69  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);  (inlined at thunderkittens_softmax.cu:17  warp::load(values, input, {row, tile});)
+	// thunderkittens_softmax.cu:17  warp::load(values, input, {row, tile});  (inlined at thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);
+        /*1130*/                   LDG.E R3, desc[UR6][R14.64+-0x200] ;
+        /*1140*/                   LDG.E R25, desc[UR6][R14.64+-0x180] ;
+        /*1150*/                   LDG.E R27, desc[UR6][R14.64+-0x100] ;
+        /*1160*/                   LDG.E R29, desc[UR6][R14.64+-0x80] ;
+        /*1170*/                   LDG.E R23, desc[UR6][R14.64] ;
+        /*1180*/                   LDG.E R7, desc[UR6][R14.64+0x80] ;
+        /*1190*/                   LDG.E R5, desc[UR6][R14.64+0x100] ;
+        /*11a0*/                   LDG.E R9, desc[UR6][R14.64+0x180] ;
+.L_x_393:
+	// thunderkittens_softmax.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : -CUDART_INF_F;  (inlined at thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);)
+	// thunderkittens_softmax.cu:90  load_vector<256>(values, x, row, tile);
+        /*11b0*/                   BSYNC B0 ;
+.L_x_391:
+	// base_ops.cuh:293  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a-b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);)
+	// maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:91  warp::sub(values, values, maximum);)
+	// thunderkittens_softmax.cu:91  warp::sub(values, values, maximum);
+        /*11c0*/                   FADD R3, R3, -R20.reuse ;
+        /*11d0*/                   FADD R25, R25, -R20.reuse ;
+        /*11e0*/                   FADD R2, R7, -R20.reuse ;
+        /*11f0*/                   FADD R29, R29, -R20.reuse ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:92  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:92  warp::exp(values, values);
+        /*1200*/                   FMUL R3, R3, 1.4426950216293334961 ;
+        /*1210*/                   FMUL R8, R25, 1.4426950216293334961 ;
+	// base_ops.cuh:293  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a-b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);)
+	// maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:91  warp::sub(values, values, maximum);)
+	// thunderkittens_softmax.cu:91  warp::sub(values, values, maximum);
+        /*1220*/                   FADD R5, R5, -R20.reuse ;
+        /*1230*/                   FADD R27, R27, -R20.reuse ;
+        /*1240*/                   FADD R23, R23, -R20.reuse ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:92  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:92  warp::exp(values, values);
+        /*1250*/                   FSETP.GEU.AND P0, PT, R3, -126, PT ;
+	// base_ops.cuh:293  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a-b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);)
+	// maps.cuh:347  bin_op<base_ops::sub, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:91  warp::sub(values, values, maximum);)
+	// thunderkittens_softmax.cu:91  warp::sub(values, values, maximum);
+        /*1260*/                   FADD R9, R9, -R20 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:92  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:92  warp::exp(values, values);
+        /*1270*/                   FSETP.GEU.AND P6, PT, R8, -126, PT ;
+        /*1280*/                   FMUL R4, R2, 1.4426950216293334961 ;
+        /*1290*/                   FMUL R6, R29, 1.4426950216293334961 ;
+        /*12a0*/                   FMUL R2, R5, 1.4426950216293334961 ;
+	// base_ops.cuh:345  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a/b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);)
+	// maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:93  warp::div(values, values, total);)
+	// thunderkittens_softmax.cu:93  warp::div(values, values, total);
+        /*12b0*/                   MUFU.RCP R0, R21 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:92  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:92  warp::exp(values, values);
+        /*12c0*/                   FMUL R27, R27, 1.4426950216293334961 ;
+        /*12d0*/                   FMUL R23, R23, 1.4426950216293334961 ;
+        /*12e0*/                   FMUL R9, R9, 1.4426950216293334961 ;
+        /*12f0*/                   FSETP.GEU.AND P4, PT, R6, -126, PT ;
+        /*1300*/                   BSSY B0, `(.L_x_394) ;
+        /*1310*/                   FSETP.GEU.AND P2, PT, R4, -126, PT ;
+        /*1320*/              @!P0 FMUL R3, R3, 0.5 ;
+        /*1330*/                   FSETP.GEU.AND P1, PT, R2, -126, PT ;
+        /*1340*/              @!P6 FMUL R8, R8, 0.5 ;
+        /*1350*/                   FSETP.GEU.AND P5, PT, R27, -126, PT ;
+        /*1360*/                   FSETP.GEU.AND P3, PT, R23, -126, PT ;
+        /*1370*/                   MUFU.EX2 R3, R3 ;
+        /*1380*/              @!P4 FMUL R6, R6, 0.5 ;
+	// base_ops.cuh:345  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a/b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);)
+	// maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:93  warp::div(values, values, total);)
+	// thunderkittens_softmax.cu:93  warp::div(values, values, total);
+        /*1390*/                   FFMA R25, R0, -R21, 1 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:92  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:92  warp::exp(values, values);
+        /*13a0*/              @!P2 FMUL R4, R4, 0.5 ;
+        /*13b0*/                   MUFU.EX2 R8, R8 ;
+        /*13c0*/              @!P1 FMUL R2, R2, 0.5 ;
+        /*13d0*/              @!P5 FMUL R27, R27, 0.5 ;
+	// base_ops.cuh:345  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a/b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);)
+	// maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:93  warp::div(values, values, total);)
+	// thunderkittens_softmax.cu:93  warp::div(values, values, total);
+        /*13e0*/                   FFMA R10, R0, R25, R0 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:92  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:92  warp::exp(values, values);
+        /*13f0*/              @!P3 FMUL R23, R23, 0.5 ;
+        /*1400*/                   MUFU.EX2 R7, R27 ;
+        /*1410*/              @!P0 FMUL R3, R3, R3 ;
+        /*1420*/                   FSETP.GEU.AND P0, PT, R9, -126, PT ;
+	// base_ops.cuh:345  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a/b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);)
+	// maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:93  warp::div(values, values, total);)
+	// thunderkittens_softmax.cu:93  warp::div(values, values, total);
+        /*1430*/                   FFMA R22, R3, R10, RZ ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:92  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:92  warp::exp(values, values);
+        /*1440*/                   MUFU.EX2 R6, R6 ;
+        /*1450*/              @!P6 FMUL R8, R8, R8 ;
+        /*1460*/              @!P0 FMUL R9, R9, 0.5 ;
+        /*1470*/                   MUFU.EX2 R5, R23 ;
+        /*1480*/              @!P5 FMUL R7, R7, R7 ;
+        /*1490*/                   MUFU.EX2 R4, R4 ;
+	// base_ops.cuh:345  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a/b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);)
+	// maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:93  warp::div(values, values, total);)
+	// thunderkittens_softmax.cu:93  warp::div(values, values, total);
+        /*14a0*/                   FFMA R23, R22, -R21, R3 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:92  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:92  warp::exp(values, values);
+        /*14b0*/              @!P4 FMUL R6, R6, R6 ;
+	// base_ops.cuh:345  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a/b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);)
+	// maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:93  warp::div(values, values, total);)
+	// thunderkittens_softmax.cu:93  warp::div(values, values, total);
+        /*14c0*/                   FFMA R10, R10, R23, R22 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:92  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:92  warp::exp(values, values);
+        /*14d0*/                   MUFU.EX2 R2, R2 ;
+        /*14e0*/              @!P3 FMUL R5, R5, R5 ;
+        /*14f0*/                   MUFU.EX2 R0, R9 ;
+        /*1500*/              @!P2 FMUL R4, R4, R4 ;
+	// base_ops.cuh:345  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a/b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);)
+	// maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:93  warp::div(values, values, total);)
+	// thunderkittens_softmax.cu:93  warp::div(values, values, total);
+        /*1510*/                   FCHK P6, R3, R21 ;
+	// base_ops.cuh:81  template<> __device__ inline float  exp::op<float> (const float &x ) { return __expf(x);                        }  (inlined at maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);)
+	// maps.cuh:22  dst[i][j] = op::template op<typename T::dtype>(src[i][j]);  (inlined at maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);)
+	// maps.cuh:189  unary_op<base_ops::exp, T>(dst, src);  (inlined at thunderkittens_softmax.cu:92  warp::exp(values, values);)
+	// thunderkittens_softmax.cu:92  warp::exp(values, values);
+        /*1520*/              @!P1 FMUL R2, R2, R2 ;
+        /*1530*/              @!P0 FMUL R0, R0, R0 ;
+	// base_ops.cuh:345  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a/b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);)
+	// maps.cuh:373  bin_op<base_ops::div, T>(dst, lhs, rhs);  (inlined at thunderkittens_softmax.cu:93  warp::div(values, values, total);)
+	// thunderkittens_softmax.cu:93  warp::div(values, values, total);
+        /*1540*/              @!P6 BRA `(.L_x_395) ;
+        /*1550*/                   MOV R22, 0x1570 ;
+        /*1560*/                   CALL.REL.NOINC `($__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+        /*1570*/                   IMAD.MOV.U32 R10, RZ, RZ, R3 ;
+.L_x_395:
+        /*1580*/                   BSYNC B0 ;
+.L_x_394:
+        /*1590*/                   MUFU.RCP R22, R21 ;
+        /*15a0*/                   BSSY B0, `(.L_x_396) ;
+        /*15b0*/                   FCHK P0, R8, R21 ;
+        /*15c0*/                   FFMA R3, R22, -R21, 1 ;
+        /*15d0*/                   FFMA R24, R22, R3, R22 ;
+        /*15e0*/                   FFMA R9, R8, R24, RZ ;
+        /*15f0*/                   FFMA R22, R9, -R21, R8 ;
+        /*1600*/                   FFMA R9, R24, R22, R9 ;
+        /*1610*/              @!P0 BRA `(.L_x_397) ;
+        /*1620*/                   MOV R3, R8 ;
+        /*1630*/                   MOV R22, 0x1650 ;
+        /*1640*/                   CALL.REL.NOINC `($__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+        /*1650*/                   IMAD.MOV.U32 R9, RZ, RZ, R3 ;
+.L_x_397:
+        /*1660*/                   BSYNC B0 ;
+.L_x_396:
+        /*1670*/                   MUFU.RCP R8, R21 ;
+        /*1680*/                   BSSY B0, `(.L_x_398) ;
+        /*1690*/                   FCHK P0, R7, R21 ;
+        /*16a0*/                   FFMA R3, R8, -R21, 1 ;
+        /*16b0*/                   FFMA R23, R8, R3, R8 ;
+        /*16c0*/                   FFMA R8, R7, R23, RZ ;
+        /*16d0*/                   FFMA R3, R8, -R21, R7 ;
+        /*16e0*/                   FFMA R8, R23, R3, R8 ;
+        /*16f0*/              @!P0 BRA `(.L_x_399) ;
+        /*1700*/                   MOV R3, R7 ;
+        /*1710*/                   MOV R22, 0x1730 ;
+        /*1720*/                   CALL.REL.NOINC `($__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+        /*1730*/                   IMAD.MOV.U32 R8, RZ, RZ, R3 ;
+.L_x_399:
+        /*1740*/                   BSYNC B0 ;
+.L_x_398:
+        /*1750*/                   MUFU.RCP R22, R21 ;
+        /*1760*/                   BSSY B0, `(.L_x_400) ;
+        /*1770*/                   FCHK P0, R6, R21 ;
+        /*1780*/                   FFMA R3, R22, -R21, 1 ;
+        /*1790*/                   FFMA R24, R22, R3, R22 ;
+        /*17a0*/                   FFMA R7, R6, R24, RZ ;
+        /*17b0*/                   FFMA R22, R7, -R21, R6 ;
+        /*17c0*/                   FFMA R7, R24, R22, R7 ;
+        /*17d0*/              @!P0 BRA `(.L_x_401) ;
+        /*17e0*/                   MOV R3, R6 ;
+        /*17f0*/                   MOV R22, 0x1810 ;
+        /*1800*/                   CALL.REL.NOINC `($__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+        /*1810*/                   IMAD.MOV.U32 R7, RZ, RZ, R3 ;
+.L_x_401:
+        /*1820*/                   BSYNC B0 ;
+.L_x_400:
+        /*1830*/                   MUFU.RCP R6, R21 ;
+        /*1840*/                   BSSY B0, `(.L_x_402) ;
+        /*1850*/                   FCHK P0, R5, R21 ;
+        /*1860*/                   FFMA R3, R6, -R21, 1 ;
+        /*1870*/                   FFMA R23, R6, R3, R6 ;
+        /*1880*/                   FFMA R6, R5, R23, RZ ;
+        /*1890*/                   FFMA R3, R6, -R21, R5 ;
+        /*18a0*/                   FFMA R6, R23, R3, R6 ;
+        /*18b0*/              @!P0 BRA `(.L_x_403) ;
+        /*18c0*/                   MOV R3, R5 ;
+        /*18d0*/                   MOV R22, 0x18f0 ;
+        /*18e0*/                   CALL.REL.NOINC `($__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+        /*18f0*/                   IMAD.MOV.U32 R6, RZ, RZ, R3 ;
+.L_x_403:
+        /*1900*/                   BSYNC B0 ;
+.L_x_402:
+        /*1910*/                   MUFU.RCP R22, R21 ;
+        /*1920*/                   BSSY B0, `(.L_x_404) ;
+        /*1930*/                   FCHK P0, R4, R21 ;
+        /*1940*/                   FFMA R3, R22, -R21, 1 ;
+        /*1950*/                   FFMA R24, R22, R3, R22 ;
+        /*1960*/                   FFMA R5, R4, R24, RZ ;
+        /*1970*/                   FFMA R22, R5, -R21, R4 ;
+        /*1980*/                   FFMA R5, R24, R22, R5 ;
+        /*1990*/              @!P0 BRA `(.L_x_405) ;
+        /*19a0*/                   MOV R3, R4 ;
+        /*19b0*/                   MOV R22, 0x19d0 ;
+        /*19c0*/                   CALL.REL.NOINC `($__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+        /*19d0*/                   IMAD.MOV.U32 R5, RZ, RZ, R3 ;
+.L_x_405:
+        /*19e0*/                   BSYNC B0 ;
+.L_x_404:
+        /*19f0*/                   MUFU.RCP R4, R21 ;
+        /*1a00*/                   BSSY B0, `(.L_x_406) ;
+        /*1a10*/                   FCHK P0, R2, R21 ;
+        /*1a20*/                   FFMA R3, R4, -R21, 1 ;
+        /*1a30*/                   FFMA R22, R4, R3, R4 ;
+        /*1a40*/                   FFMA R3, R2, R22, RZ ;
+        /*1a50*/                   FFMA R4, R3, -R21, R2 ;
+        /*1a60*/                   FFMA R4, R22, R4, R3 ;
+        /*1a70*/              @!P0 BRA `(.L_x_407) ;
+        /*1a80*/                   MOV R3, R2 ;
+        /*1a90*/                   MOV R22, 0x1ab0 ;
+        /*1aa0*/                   CALL.REL.NOINC `($__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+        /*1ab0*/                   IMAD.MOV.U32 R4, RZ, RZ, R3 ;
+.L_x_407:
+        /*1ac0*/                   BSYNC B0 ;
+.L_x_406:
+        /*1ad0*/                   MUFU.RCP R2, R21 ;
+        /*1ae0*/                   BSSY B0, `(.L_x_408) ;
+        /*1af0*/                   FCHK P0, R0, R21 ;
+        /*1b00*/                   FFMA R3, R2, -R21, 1 ;
+        /*1b10*/                   FFMA R22, R2, R3, R2 ;
+        /*1b20*/                   FFMA R3, R0, R22, RZ ;
+        /*1b30*/                   FFMA R2, R3, -R21, R0 ;
+        /*1b40*/                   FFMA R3, R22, R2, R3 ;
+        /*1b50*/              @!P0 BRA `(.L_x_409) ;
+        /*1b60*/                   MOV R3, R0 ;
+        /*1b70*/                   MOV R22, 0x1b90 ;
+        /*1b80*/                   CALL.REL.NOINC `($__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+.L_x_409:
+        /*1b90*/                   BSYNC B0 ;
+.L_x_408:
+	// thunderkittens_softmax.cu:29  if (out.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_softmax.cu:94  store_vector<256>(out, values, row, tile);)
+	// thunderkittens_softmax.cu:94  store_vector<256>(out, values, row, tile);
+        /*1ba0*/                   ISETP.GT.AND P0, PT, R13, 0xff, PT ;
+        /*1bb0*/                   BSSY B0, `(.L_x_410) ;
+        /*1bc0*/               @P0 BRA `(.L_x_411) ;
+	// thunderkittens_softmax.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_softmax.cu:94  store_vector<256>(out, values, row, tile);)
+	// thunderkittens_softmax.cu:94  store_vector<256>(out, values, row, tile);
+        /*1bd0*/                   VIADD R0, R11.reuse, 0x20 ;
+        /*1be0*/                   IADD3 R22, R18.reuse, 0xa0, RZ ;
+        /*1bf0*/                   VIADD R2, R18.reuse, 0x80 ;
+        /*1c00*/                   IADD3 R23, R18, 0xc0, RZ ;
+        /*1c10*/                   ISETP.GE.AND P2, PT, R0, UR8, PT ;
+        /*1c20*/                   IADD3 R0, R18, 0x60, RZ ;
+        /*1c30*/                   ISETP.GE.AND P1, PT, R11, UR8, PT ;
+        /*1c40*/                   ISETP.GE.AND P3, PT, R0, UR8, PT ;
+        /*1c50*/                   VIADD R0, R18, 0xe0 ;
+        /*1c60*/                   ISETP.GE.AND P4, PT, R2, UR8, PT ;
+        /*1c70*/                   ISETP.GE.AND P5, PT, R22, UR8, PT ;
+        /*1c80*/                   ISETP.GE.AND P6, PT, R23, UR8, PT ;
+        /*1c90*/              @!P2 STG.E desc[UR6][R16.64+-0x100], R8 ;
+        /*1ca0*/                   ISETP.GE.AND P0, PT, R18, UR8, PT ;
+        /*1cb0*/              @!P1 STG.E desc[UR6][R16.64+-0x180], R9 ;
+        /*1cc0*/              @!P3 STG.E desc[UR6][R16.64+-0x80], R7 ;
+        /*1cd0*/              @!P4 STG.E desc[UR6][R16.64], R6 ;
+        /*1ce0*/              @!P5 STG.E desc[UR6][R16.64+0x80], R5 ;
+        /*1cf0*/              @!P6 STG.E desc[UR6][R16.64+0x100], R4 ;
+        /*1d00*/              @!P0 STG.E desc[UR6][R16.64+-0x200], R10 ;
+        /*1d10*/                   ISETP.GE.AND P0, PT, R0, UR8, PT ;
+        /*1d20*/               @P0 BRA `(.L_x_412) ;
+        /*1d30*/                   STG.E desc[UR6][R16.64+0x180], R3 ;
+        /*1d40*/                   BRA `(.L_x_412) ;
+.L_x_411:
+	// global_to_register.cuh:129  dst_ptr[w*32 + laneid] = base_types::convertor<U, T>::convert(src[w][0]);  (inlined at thunderkittens_softmax.cu:30  warp::store(out, values, {row, tile});)
+	// thunderkittens_softmax.cu:30  warp::store(out, values, {row, tile});  (inlined at thunderkittens_softmax.cu:94  store_vector<256>(out, values, row, tile);)
+	// thunderkittens_softmax.cu:94  store_vector<256>(out, values, row, tile);
+        /*1d50*/                   STG.E desc[UR6][R16.64+-0x200], R10 ;
+        /*1d60*/                   STG.E desc[UR6][R16.64+-0x180], R9 ;
+        /*1d70*/                   STG.E desc[UR6][R16.64+-0x100], R8 ;
+        /*1d80*/                   STG.E desc[UR6][R16.64+-0x80], R7 ;
+        /*1d90*/                   STG.E desc[UR6][R16.64], R6 ;
+        /*1da0*/                   STG.E desc[UR6][R16.64+0x80], R5 ;
+        /*1db0*/                   STG.E desc[UR6][R16.64+0x100], R4 ;
+        /*1dc0*/                   STG.E desc[UR6][R16.64+0x180], R3 ;
+.L_x_412:
+	// thunderkittens_softmax.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_softmax.cu:94  store_vector<256>(out, values, row, tile);)
+	// thunderkittens_softmax.cu:94  store_vector<256>(out, values, row, tile);
+        /*1dd0*/                   BSYNC B0 ;
+.L_x_410:
+	// thunderkittens_softmax.cu:89  for (int tile = 0; tile < tiles; ++tile) {
+        /*1de0*/                   UIADD3 UR4, UR4, 0x1, URZ ;
+        /*1df0*/                   IADD3 R14, P1, R14, 0x400, RZ ;
+        /*1e00*/                   VIADD R12, R12, 0xffffff00 ;
+        /*1e10*/                   IADD3 R16, P2, R16, 0x400, RZ ;
+        /*1e20*/                   VIADD R18, R18, 0x100 ;
+        /*1e30*/                   IADD3.X R15, RZ, R15, RZ, P1, !PT ;
+        /*1e40*/                   ISETP.LE.AND P0, PT, R19, UR4, PT ;
+        /*1e50*/                   IADD3.X R17, RZ, R17, RZ, P2, !PT ;
+        /*1e60*/                   IADD3 R13, R13, -0x100, RZ ;
+        /*1e70*/                   IADD3 R11, R11, 0x100, RZ ;
+        /*1e80*/              @!P0 BRA `(.L_x_413) ;
+	// thunderkittens_softmax.cu:96  }
+        /*1e90*/                   EXIT ;
+        .weak           $__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath
+        .type           $__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath,@function
+        .size           $__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath,(.L_x_429 - $__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath)
+$__internal_3_$__cuda_sm3x_div_rn_noftz_f32_slowpath:
+        /*1ea0*/                   SHF.R.U32.HI R23, RZ, 0x17, R21 ;
+        /*1eb0*/                   BSSY B1, `(.L_x_414) ;
+        /*1ec0*/                   SHF.R.U32.HI R25, RZ, 0x17, R3 ;
+        /*1ed0*/                   IMAD.MOV.U32 R28, RZ, RZ, R21 ;
+        /*1ee0*/                   LOP3.LUT R23, R23, 0xff, RZ, 0xc0, !PT ;
+        /*1ef0*/                   LOP3.LUT R25, R25, 0xff, RZ, 0xc0, !PT ;
+        /*1f00*/                   IADD3 R26, R23, -0x1, RZ ;
+        /*1f10*/                   IADD3 R27, R25, -0x1, RZ ;
+        /*1f20*/                   ISETP.GT.U32.AND P0, PT, R26, 0xfd, PT ;
+        /*1f30*/                   ISETP.GT.U32.OR P0, PT, R27, 0xfd, P0 ;
+        /*1f40*/              @!P0 MOV R24, RZ ;
+        /*1f50*/              @!P0 BRA `(.L_x_415) ;
+        /*1f60*/                   FSETP.GTU.FTZ.AND P0, PT, |R3|, +INF , PT ;
+        /*1f70*/                   FSETP.GTU.FTZ.AND P1, PT, |R21|, +INF , PT ;
+        /*1f80*/                   PLOP3.LUT P0, PT, P0, P1, PT, 0xa8, 0x0 ;
+        /*1f90*/               @P0 BRA `(.L_x_416) ;
+        /*1fa0*/                   LOP3.LUT P0, RZ, R28, 0x7fffffff, R3, 0xc8, !PT ;
+        /*1fb0*/              @!P0 BRA `(.L_x_417) ;
+        /*1fc0*/                   FSETP.NEU.FTZ.AND P0, PT, |R3|, +INF , PT ;
+        /*1fd0*/                   FSETP.NEU.FTZ.AND P2, PT, |R21|, +INF , PT ;
+        /*1fe0*/                   FSETP.NEU.FTZ.AND P1, PT, |R3|, +INF , PT ;
+        /*1ff0*/              @!P2 BRA !P0, `(.L_x_417) ;
+        /*2000*/                   LOP3.LUT P0, RZ, R3, 0x7fffffff, RZ, 0xc0, !PT ;
+        /*2010*/                   PLOP3.LUT P0, PT, P2, P0, PT, 0x2a, 0x0 ;
+        /*2020*/               @P0 BRA `(.L_x_418) ;
+        /*2030*/                   LOP3.LUT P0, RZ, R28, 0x7fffffff, RZ, 0xc0, !PT ;
+        /*2040*/                   PLOP3.LUT P0, PT, P1, P0, PT, 0x2a, 0x0 ;
+        /*2050*/               @P0 BRA `(.L_x_419) ;
+        /*2060*/                   ISETP.GE.AND P0, PT, R27, RZ, PT ;
+        /*2070*/                   ISETP.GE.AND P1, PT, R26, RZ, PT ;
+        /*2080*/               @P0 MOV R24, RZ ;
+        /*2090*/              @!P0 IMAD.MOV.U32 R24, RZ, RZ, -0x40 ;
+        /*20a0*/              @!P0 FFMA R3, R3, 1.84467440737095516160e+19, RZ ;
+        /*20b0*/              @!P1 FFMA R28, R21, 1.84467440737095516160e+19, RZ ;
+        /*20c0*/              @!P1 IADD3 R24, R24, 0x40, RZ ;
+.L_x_415:
+        /*20d0*/                   LEA R27, R23, 0xc0800000, 0x17 ;
+        /*20e0*/                   VIADD R25, R25, 0xffffff81 ;
+        /*20f0*/                   BSSY B2, `(.L_x_420) ;
+        /*2100*/                   IADD3 R28, -R27, R28, RZ ;
+        /*2110*/                   IMAD R3, R25.reuse, -0x800000, R3 ;
+        /*2120*/                   IADD3 R25, R25, 0x7f, -R23 ;
+        /*2130*/                   MUFU.RCP R27, R28 ;
+        /*2140*/                   IADD3 R24, R25, R24, RZ ;
+        /*2150*/                   FADD.FTZ R28, -R28, -RZ ;
+        /*2160*/                   FFMA R26, R27, R28, 1 ;
+        /*2170*/                   FFMA R26, R27, R26, R27 ;
+        /*2180*/                   FFMA R27, R3, R26, RZ ;
+        /*2190*/                   FFMA R29, R28, R27, R3 ;
+        /*21a0*/                   FFMA R29, R26, R29, R27 ;
+        /*21b0*/                   FFMA R28, R28, R29, R3 ;
+        /*21c0*/                   FFMA R3, R26, R28, R29 ;
+        /*21d0*/                   SHF.R.U32.HI R23, RZ, 0x17, R3 ;
+        /*21e0*/                   LOP3.LUT R23, R23, 0xff, RZ, 0xc0, !PT ;
+        /*21f0*/                   IADD3 R23, R23, R24, RZ ;
+        /*2200*/                   VIADD R25, R23, 0xffffffff ;
+        /*2210*/                   ISETP.GE.U32.AND P0, PT, R25, 0xfe, PT ;
+        /*2220*/              @!P0 BRA `(.L_x_421) ;
+        /*2230*/                   ISETP.GT.AND P0, PT, R23, 0xfe, PT ;
+        /*2240*/               @P0 BRA `(.L_x_422) ;
+        /*2250*/                   ISETP.GE.AND P0, PT, R23, 0x1, PT ;
+        /*2260*/               @P0 BRA `(.L_x_423) ;
+        /*2270*/                   ISETP.GE.AND P0, PT, R23, -0x18, PT ;
+        /*2280*/                   LOP3.LUT R3, R3, 0x80000000, RZ, 0xc0, !PT ;
+        /*2290*/              @!P0 BRA `(.L_x_423) ;
+        /*22a0*/                   FFMA.RZ R24, R26.reuse, R28.reuse, R29.reuse ;
+        /*22b0*/                   FFMA.RP R25, R26.reuse, R28.reuse, R29.reuse ;
+        /*22c0*/                   FFMA.RM R28, R26, R28, R29 ;
+        /*22d0*/                   IADD3 R26, R23.reuse, 0x20, RZ ;
+        /*22e0*/                   LOP3.LUT R24, R24, 0x7fffff, RZ, 0xc0, !PT ;
+        /*22f0*/                   ISETP.NE.AND P2, PT, R23.reuse, RZ, PT ;
+        /*2300*/                   LOP3.LUT R27, R24, 0x800000, RZ, 0xfc, !PT ;
+        /*2310*/                   ISETP.NE.AND P1, PT, R23, RZ, PT ;
+        /*2320*/                   IADD3 R23, -R23, RZ, RZ ;
+        /*2330*/                   SHF.L.U32 R26, R27, R26, RZ ;
+        /*2340*/                   FSETP.NEU.FTZ.AND P0, PT, R25, R28, PT ;
+        /*2350*/                   SEL R24, R23, RZ, P2 ;
+        /*2360*/                   ISETP.NE.AND P1, PT, R26, RZ, P1 ;
+        /*2370*/                   SHF.R.U32.HI R27, RZ, R24, R27 ;
+        /*2380*/                   PLOP3.LUT P0, PT, P0, P1, PT, 0xa8, 0x0 ;
+        /*2390*/                   SHF.R.U32.HI R23, RZ, 0x1, R27 ;
+        /*23a0*/                   SEL R24, RZ, 0x1, !P0 ;
+        /*23b0*/                   LOP3.LUT R24, R24, 0x1, R23, 0xf8, !PT ;
+        /*23c0*/                   LOP3.LUT R24, R24, R27, RZ, 0xc0, !PT ;
+        /*23d0*/                   IMAD.IADD R24, R23, 0x1, R24 ;
+        /*23e0*/                   LOP3.LUT R3, R24, R3, RZ, 0xfc, !PT ;
+        /*23f0*/                   BRA `(.L_x_423) ;
+.L_x_422:
+        /*2400*/                   LOP3.LUT R3, R3, 0x80000000, RZ, 0xc0, !PT ;
+        /*2410*/                   LOP3.LUT R3, R3, 0x7f800000, RZ, 0xfc, !PT ;
+        /*2420*/                   BRA `(.L_x_423) ;
+.L_x_421:
+        /*2430*/                   LEA R3, R24, R3, 0x17 ;
+.L_x_423:
+        /*2440*/                   BSYNC B2 ;
+.L_x_420:
+        /*2450*/                   BRA `(.L_x_424) ;
+.L_x_419:
+        /*2460*/                   LOP3.LUT R3, R28, 0x80000000, R3, 0x48, !PT ;
+        /*2470*/                   LOP3.LUT R3, R3, 0x7f800000, RZ, 0xfc, !PT ;
+        /*2480*/                   BRA `(.L_x_424) ;
+.L_x_418:
+        /*2490*/                   LOP3.LUT R3, R28, 0x80000000, R3, 0x48, !PT ;
+        /*24a0*/                   BRA `(.L_x_424) ;
+.L_x_417:
+        /*24b0*/                   MUFU.RSQ R3, -QNAN  ;
+        /*24c0*/                   BRA `(.L_x_424) ;
+.L_x_416:
+        /*24d0*/                   FADD.FTZ R3, R3, R21 ;
+.L_x_424:
+        /*24e0*/                   BSYNC B1 ;
+.L_x_414:
+        /*24f0*/                   HFMA2.MMA R23, -RZ, RZ, 0, 0 ;
+        /*2500*/                   RET.REL.NODEC R22 `(_Z21softmax_online_kernelN7kittens2glIfLi1ELi1ELin1ELin1EJEEES1_) ;
+.L_x_425:
+        /*2510*/                   BRA `(.L_x_425);
+        /*2520*/                   NOP;
+        /*2530*/                   NOP;
+        /*2540*/                   NOP;
+        /*2550*/                   NOP;
+        /*2560*/                   NOP;
+        /*2570*/                   NOP;
+        /*2580*/                   NOP;
+        /*2590*/                   NOP;
+        /*25a0*/                   NOP;
+        /*25b0*/                   NOP;
+        /*25c0*/                   NOP;
+        /*25d0*/                   NOP;
+        /*25e0*/                   NOP;
+        /*25f0*/                   NOP;
+.L_x_429:
+
+
+//--------------------- SYMBOLS --------------------------
+
+	.type		.nv.reservedSmem.offset0,@object
+	.size		.nv.reservedSmem.offset0,0x4

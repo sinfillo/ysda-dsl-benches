@@ -43,11 +43,13 @@ softmax implementations in `babanovil` are currently TODO placeholders.
 The CLI writes its local result to the ignored `results.h100.json`.
 
 `export_asm.py` runs in a fresh process for shape 4096 x 4096, validates the
-output and matches the selected torch.compile configuration to a GPU trace.
-`asm/torch_compile` holds that kernel. `asm/thunderkittens` contains the extension's
-PTX/SASS including all wide specializations and the online kernel. Profiler
-traces are written to ignored `profiles/`. Tool versions and launch details are
-printed by the exporter.
+output and matches each dump to the kernel name recorded by the CUDA profiler.
+`asm/thunderkittens` contains separate PTX and SASS listings for wide (1024
+values per warp) and online (256 values per tile). The online kernel is selected
+explicitly at the same shape so the two listings can be compared.
+`asm/torch_compile` contains the selected Inductor kernel. Profiler traces go to
+the ignored `profiles/` directory. The exporter prints tool versions and launch
+details.
 
 The recorded H100 run uses PyTorch 2.7.1+cu128, Triton 3.3.1 and CUDA Toolkit
 12.9 from the host's working environment. The CUDA 13 environment in uv.lock
